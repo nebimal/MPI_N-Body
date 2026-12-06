@@ -3,7 +3,7 @@
 #include <iostream>
 #include <sstream>
 
-void read_file(char* input_filename, std::vector<std::vector<double>>* points)
+void read_file(char *input_filename, std::unordered_map<int, struct filevalues> *particles)
 {
     std::ifstream in(input_filename);
 
@@ -15,21 +15,35 @@ void read_file(char* input_filename, std::vector<std::vector<double>>* points)
     std::string line;
     std::getline(in, line);
     int num_points = std::stoi(line);
-
-    points->clear();
+    struct filevalues val;
     
     for (int i = 0; i < num_points; ++i) {
         std::getline(in, line);
         std::istringstream row(line);
 
-        int id;
-        row >> id;
+        int index;
+        row >> index;
+        float x_p;
+        row >> x_p;
+        val.x_position = x_p;
 
-        std::vector<double> coordinates;
-        double coordinate;
-        while (row >> coordinate) {
-            coordinates.push_back(coordinate);
-        }
-        points->push_back(coordinates);
+        float y_p;
+        row >> y_p;
+        val.y_position = y_p;
+
+        float mass2;
+        row >> mass2;
+        val.mass = mass2;
+
+        float x_v;
+        row >> x_v;
+        val.x_velocity = x_v;
+
+        float y_v;
+        row >> y_v;
+        val.y_velocity = y_v;
+
+        particles->emplace(index, val);
+
     }
 }
