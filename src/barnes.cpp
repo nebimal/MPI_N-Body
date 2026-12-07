@@ -1,8 +1,8 @@
 #include "barnes.hpp"
 #include <cmath>
 
-const double G      = 0.0001f;
-const double RLIMIT = 0.03f;
+const float G      = 0.0001f;
+const float RLIMIT = 0.03f;
 
 
 // Helper function to see if particle's position is in the box's bound.
@@ -123,4 +123,18 @@ void calculateForce(const particleValues& particle, const Node* node,
         for (auto& child : node->children)
             calculateForce(particle, child.get(), particles, theta, fx, fy);
     }
+}
+
+// Step 3: Updating Particles
+void updateParticle(particleValues& p, double fx, double fy, double dt) {
+    if (p.mass == -1) return;
+    double ax = fx / p.mass;
+    double ay = fy / p.mass;
+    p.x_position += p.x_velocity * dt + 0.5f * ax * dt * dt;
+    p.y_position += p.y_velocity * dt + 0.5f * ay * dt * dt;
+    p.x_velocity += ax * dt;
+    p.y_velocity += ay * dt;
+    if (p.x_position <= 0 || p.x_position >= 4 ||
+        p.y_position <= 0 || p.y_position >= 4)
+        p.mass = -1;
 }

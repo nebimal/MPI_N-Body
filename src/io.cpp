@@ -3,6 +3,7 @@
 #include <fstream>
 #include <iostream>
 #include <sstream>
+#include <iomanip>
 
 void read_file(char *input_filename, std::vector<struct particleValues> *particles)
 {
@@ -51,5 +52,28 @@ void read_file(char *input_filename, std::vector<struct particleValues> *particl
 
         particles->push_back(val);
 
+    }
+}
+
+void write_file(char *output_filename, const std::vector<struct particleValues> &particles)
+{
+    std::ofstream out(output_filename);
+
+    if (!out) {
+        std::cerr << "Error opening output file" << std::endl;
+        exit(1);
+    }
+
+    // Same format as the input: count, then one particle per line
+    out << particles.size() << "\n";
+    out << std::scientific << std::setprecision(10);
+
+    for (const particleValues &p : particles) {
+        out << p.index      << "\t"
+            << p.x_position << "\t"
+            << p.y_position << "\t"
+            << p.mass       << "\t"
+            << p.x_velocity << "\t"
+            << p.y_velocity << "\n";
     }
 }

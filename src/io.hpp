@@ -13,5 +13,6 @@ struct particleValues {
 };
 
 void read_file(char *input_filename, std::vector<struct particleValues> *particles);
+void write_file(char *output_filename, const std::vector<struct particleValues> &particles);
 
 #endif

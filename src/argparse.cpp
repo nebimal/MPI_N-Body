@@ -17,7 +17,7 @@ void get_opts(int argc,
         std::cout << "\t-s <int> Number of Iterations" << std::endl;
         std::cout << "\t-t <double> Threshold for MAC" << std::endl;
         std::cout << "\t-d <double> Timestep" << std::endl;
-        std::cout << "\t-v <optional flag> Output the Centroids of all Clusters if \"-c\" is Specified" << std::endl;
+        std::cout << "\t-V <optional flag> Visualization Window" << std::endl;
         exit(0);
     }
         
@@ -32,7 +32,7 @@ void get_opts(int argc,
         {"steps",            required_argument, NULL, 's'},
         {"theta",            required_argument, NULL, 't'},
         {"dt",               required_argument, NULL, 'd'},
-        {"flag",             no_argument,       NULL, 'v'},
+        {"flag",             no_argument,       NULL, 'V'},
         { NULL,              0,                 NULL,  0 }
     };
 
@@ -63,7 +63,7 @@ void get_opts(int argc,
             opts->dt = strtod((char *)optarg, nullptr);
             has_d = true;
             break;
-        case 'v':
+        case 'V':
             opts->flag = true;
             break;
         case ':':
