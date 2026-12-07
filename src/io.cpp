@@ -1,4 +1,5 @@
 #include "io.hpp"
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -28,23 +29,23 @@ void read_file(char *input_filename, std::vector<struct particleValues> *particl
         row >> index;
         val.index = index;
 
-        float x_p;
+        double x_p;
         row >> x_p;
         val.x_position = x_p;
 
-        float y_p;
+        double y_p;
         row >> y_p;
         val.y_position = y_p;
 
-        float mass;
+        double mass;
         row >> mass;
         val.mass = mass;
 
-        float x_v;
+        double x_v;
         row >> x_v;
         val.x_velocity = x_v;
 
-        float y_v;
+        double y_v;
         row >> y_v;
         val.y_velocity = y_v;
 
