@@ -3,7 +3,7 @@
 #include <iostream>
 #include <sstream>
 
-void read_file(char *input_filename, std::unordered_map<int, struct filevalues> *particles)
+void read_file(char *input_filename, std::vector<struct particleValues> *particles)
 {
     std::ifstream in(input_filename);
 
@@ -15,7 +15,10 @@ void read_file(char *input_filename, std::unordered_map<int, struct filevalues> 
     std::string line;
     std::getline(in, line);
     int num_points = std::stoi(line);
-    struct filevalues val;
+    struct particleValues val;
+
+    particles->clear();
+    particles->reserve(num_points);
     
     for (int i = 0; i < num_points; ++i) {
         std::getline(in, line);
@@ -23,6 +26,8 @@ void read_file(char *input_filename, std::unordered_map<int, struct filevalues> 
 
         int index;
         row >> index;
+        val.index = index;
+
         float x_p;
         row >> x_p;
         val.x_position = x_p;
@@ -31,9 +36,9 @@ void read_file(char *input_filename, std::unordered_map<int, struct filevalues> 
         row >> y_p;
         val.y_position = y_p;
 
-        float mass2;
-        row >> mass2;
-        val.mass = mass2;
+        float mass;
+        row >> mass;
+        val.mass = mass;
 
         float x_v;
         row >> x_v;
@@ -43,7 +48,7 @@ void read_file(char *input_filename, std::unordered_map<int, struct filevalues> 
         row >> y_v;
         val.y_velocity = y_v;
 
-        particles->emplace(index, val);
+        particles->push_back(val);
 
     }
 }

@@ -1,9 +1,10 @@
 #ifndef _IO_HPP
 #define _IO_HPP
 
-#include <unordered_map>
+#include <vector>
 
-struct filevalues {
+struct particleValues {
+    int      index;
     float    x_position;
     float    y_position;
     float    mass;
@@ -11,6 +12,6 @@ struct filevalues {
     float    y_velocity;
 };
 
-void read_file(char *input_filename, std::unordered_map<int, struct filevalues> *particles);
+void read_file(char *input_filename, std::vector<struct particleValues> *particles);
 
 #endif
