@@ -38,19 +38,30 @@ int main(int argc, char **argv)
 
     std::vector<double> fx(n), fy(n);
 
+    // Flat tree: created once and reused every step (only used with -f)
+    FlatTree flatTree;
+
     double startTime = MPI_Wtime();
 
     for (int step = 0; step < opts.steps; step++) {
-        // Every rank builds the full tree
-        std::unique_ptr<Node> root = buildTree(particles);
+        // Every rank builds the full tree (flat tree with -f, original without)
+        std::unique_ptr<Node> root;
+        if (opts.flat)
+            buildFlatTree(flatTree, particles);
+        else
+            root = buildTree(particles);
 
         // Forces for this rank's particles only
         for (size_t i = start; i < end; i++) {
             fx[i] = 0.0;
             fy[i] = 0.0;
             if (particles[i].mass == -1) continue;
-            calculateForce(particles[i], root.get(), particles,
-                        opts.theta, fx[i], fy[i]);
+            if (opts.flat)
+                calculateForceFlat(particles[i], flatTree, 0, particles,
+                                   opts.theta, fx[i], fy[i]);
+            else
+                calculateForce(particles[i], root.get(), particles,
+                               opts.theta, fx[i], fy[i]);
         }
 
         // Update this rank's particles only

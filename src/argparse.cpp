@@ -18,6 +18,7 @@ void get_opts(int argc,
         std::cout << "\t-t <double> Threshold for MAC" << std::endl;
         std::cout << "\t-d <double> Timestep" << std::endl;
         std::cout << "\t-V <optional flag> Visualization Window" << std::endl;
+        std::cout << "\t-f <optional flag> Use the Flat Tree" << std::endl;
         exit(0);
     }
         
@@ -25,6 +26,7 @@ void get_opts(int argc,
     bool has_t = false, has_d = false;
     
     opts->flag = false;
+    opts->flat = false;
     
     struct option l_opts[] = {
         {"inputfilename",    required_argument, NULL, 'i'},
@@ -33,11 +35,12 @@ void get_opts(int argc,
         {"theta",            required_argument, NULL, 't'},
         {"dt",               required_argument, NULL, 'd'},
         {"flag",             no_argument,       NULL, 'V'},
+        {"flat",             no_argument,       NULL, 'f'},
         { NULL,              0,                 NULL,  0 }
     };
 
     int ind, c;
-    while ((c = getopt_long(argc, argv, ":i:o:s:t:d:V", l_opts, &ind)) != -1)
+    while ((c = getopt_long(argc, argv, ":i:o:s:t:d:Vf", l_opts, &ind)) != -1)
     {
         switch (c)
         {
@@ -66,6 +69,9 @@ void get_opts(int argc,
         case 'V':
             opts->flag = true;
             break;
+        case 'f':
+            opts->flat = true;
+            break;
         case ':':
             std::cerr << argv[0] << ": option -" << (char)optopt << " requires an argument." << std::endl;
             exit(1);
@@ -83,4 +89,3 @@ void get_opts(int argc,
         exit(1);
     }
 }
-

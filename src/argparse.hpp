@@ -8,6 +8,7 @@ struct options_t {
     double    theta;
     double    dt;
     bool      flag;
+    bool      flat;      // -f: use the flat tree
 };
 
 
