@@ -1,8 +1,8 @@
 #include "barnes.hpp"
 #include <cmath>
 
-const float G      = 0.0001f;
-const float RLIMIT = 0.03f;
+const double G      = 0.0001;
+const double RLIMIT = 0.03;
 
 
 // Helper function to see if particle's position is in the box's bound.

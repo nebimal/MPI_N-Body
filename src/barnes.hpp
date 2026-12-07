@@ -26,6 +26,5 @@ struct Node {
 void insertParticle(const particleValues& particle, Node* node, const std::vector<particleValues>& particles);
 std::unique_ptr<Node> buildTree(const std::vector<particleValues>& particles);
 void calculateForce(const particleValues& particle, const Node* node, const std::vector<particleValues>& particles, double theta, double& fx, double& fy);
-void calculateForce(const particleValues& particle, const Node* node, const std::vector<particleValues>& particles, double theta, double& fx, double& fy);
 void updateParticle(particleValues& p, double fx, double fy, double dt);
 #endif

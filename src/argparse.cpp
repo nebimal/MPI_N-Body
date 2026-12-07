@@ -37,7 +37,7 @@ void get_opts(int argc,
     };
 
     int ind, c;
-    while ((c = getopt_long(argc, argv, ":i:o:s:t:d:v", l_opts, &ind)) != -1)
+    while ((c = getopt_long(argc, argv, ":i:o:s:t:d:V", l_opts, &ind)) != -1)
     {
         switch (c)
         {
